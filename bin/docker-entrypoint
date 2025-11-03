@@ -1,8 +1,12 @@
 #!/bin/bash -e
 
 # If running the rails server then create or migrate existing database
-if [ "${1}" == "./bin/rails" ] && [ "${2}" == "server" ]; then
-  ./bin/rails db:prepare
+if [ "${1}" == "bundle" ] && [ "${2}" == "exec" ] && [ "${3}" == "rails" ] && [ "${4}" == "server" ]; then
+  bundle exec rails db:prepare
+fi
+
+if [ "${1}" == "bash" ] && [ "${2}" == "-c" ]; then
+  bundle exec rails db:prepare 2>/dev/null || true
 fi
 
 exec "${@}"
